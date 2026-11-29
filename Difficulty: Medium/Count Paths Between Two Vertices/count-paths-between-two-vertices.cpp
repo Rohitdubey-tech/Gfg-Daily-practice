@@ -1,0 +1,30 @@
+class Solution {
+    const int MOD = 1e9 + 7;
+
+    int dfs(int node, int v, vector<vector<int>>& adj,
+            vector<int>& dp) {
+
+        // Base case: destination reached
+        if (node == v)
+            return 1;
+
+        // Already computed
+        if (dp[node] != -1)
+            return dp[node];
+
+        int count = 0;
+
+        for (int next : adj[node]) {
+            count = (count + dfs(next, v, adj, dp)) % MOD;
+        }
+
+        return dp[node] = count;
+    }
+
+public:
+    int countPaths(vector<vector<int>>& adj, int u, int v) {
+        vector<int> dp(adj.size(), -1);
+
+        return dfs(u, v, adj, dp);
+    }
+};
